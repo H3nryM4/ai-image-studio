@@ -50,9 +50,9 @@ export default function ModelSizePickerModal({ params, model, connectionId = GEM
         role="dialog"
         aria-modal="true"
         aria-label={`设置 ${grok ? 'Grok' : 'Gemini'} 图像尺寸`}
-        className="relative z-10 w-full max-w-md rounded-3xl border border-white/50 bg-white/95 p-5 shadow-2xl ring-1 ring-black/5 animate-modal-in dark:border-white/[0.08] dark:bg-gray-900/95 dark:ring-white/10"
+        className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-sm flex-col rounded-2xl border border-white/50 bg-white/95 p-4 shadow-2xl ring-1 ring-black/5 animate-modal-in dark:border-white/[0.08] dark:bg-gray-900/95 dark:ring-white/10"
       >
-        <div className="mb-5 flex items-start justify-between gap-4">
+        <div className="mb-4 flex shrink-0 items-start justify-between gap-3">
           <div>
             <h3 className="text-base font-semibold text-gray-800 dark:text-gray-100">设置图像尺寸</h3>
             <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">{grok ? 'Grok 支持 1K 和 2K 分辨率，实际像素由模型决定' : 'Gemini 的实际像素由模型决定，兼容渠道以服务商支持为准'}</p>
@@ -69,7 +69,7 @@ export default function ModelSizePickerModal({ params, model, connectionId = GEM
           </button>
         </div>
 
-        <div className="space-y-5">
+        <div className="min-h-0 space-y-4 overflow-y-auto pr-1 -mr-1">
           {options.resolutions.length > 0 && <section>
             <div className="mb-2 text-xs font-medium text-gray-400 dark:text-gray-500">分辨率</div>
             <div className="flex gap-2">
@@ -97,7 +97,7 @@ export default function ModelSizePickerModal({ params, model, connectionId = GEM
                     key={value}
                     type="button"
                     aria-pressed={ratio === value}
-                    className={`${buttonClass(ratio === value)} flex flex-col items-center justify-center gap-1.5 !px-1 !py-2.5`}
+                    className={`${buttonClass(ratio === value)} flex flex-col items-center justify-center gap-1 !px-1 !py-2`}
                     onClick={() => setRatio(value)}
                   >
                     <div className="flex h-5 w-5 items-center justify-center">
@@ -122,9 +122,9 @@ export default function ModelSizePickerModal({ params, model, connectionId = GEM
             </div>
           </section>
 
-          <div className="rounded-2xl bg-gray-50 px-4 py-3 dark:bg-white/[0.03]">
+          <div className="rounded-xl bg-gray-50 px-3 py-2 dark:bg-white/[0.03]">
             <div className="text-xs text-gray-400 dark:text-gray-500">将使用</div>
-            <div className="mt-1 text-lg font-semibold text-gray-800 dark:text-gray-100">
+            <div className="mt-1 text-base font-semibold text-gray-800 dark:text-gray-100">
               {preview.split(' · ').map((part, idx) => (
                 <span key={idx} className={/[一-鿿]/.test(part) ? undefined : 'font-mono'}>
                   {idx > 0 && ' · '}{part}
@@ -135,7 +135,7 @@ export default function ModelSizePickerModal({ params, model, connectionId = GEM
           </div>
         </div>
 
-        <div className="mt-5 flex gap-2">
+        <div className="mt-4 flex shrink-0 gap-2">
           <button
             type="button"
             onClick={onClose}

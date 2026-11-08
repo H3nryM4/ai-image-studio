@@ -184,9 +184,9 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, codexC
       <div className="absolute inset-0 bg-black/30 backdrop-blur-xs animate-overlay-in" />
       <div
         ref={modalRef}
-        className="relative z-10 w-full max-w-md rounded-3xl border border-white/50 bg-white/95 p-5 shadow-2xl ring-1 ring-black/5 animate-modal-in dark:border-white/[0.08] dark:bg-gray-900/95 dark:ring-white/10"
+        className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-sm flex-col rounded-2xl border border-white/50 bg-white/95 p-4 shadow-2xl ring-1 ring-black/5 animate-modal-in dark:border-white/[0.08] dark:bg-gray-900/95 dark:ring-white/10"
       >
-        <div className="mb-5 flex items-start justify-between gap-4">
+        <div className="mb-4 flex shrink-0 items-start justify-between gap-3">
           <div>
             <h3 className="text-base font-semibold text-gray-800 dark:text-gray-100">设置图像尺寸</h3>
             <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">当前：{currentSize === 'default' || !currentSize ? 'auto' : currentSize}</p>
@@ -202,7 +202,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, codexC
           </button>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-h-0 space-y-4 overflow-y-auto pr-1 -mr-1">
           <div className="flex rounded-xl bg-gray-100/80 p-1 dark:bg-white/[0.04]">
             <button
               onClick={() => setMode('auto')}
@@ -224,12 +224,12 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, codexC
             </button>
           </div>
 
-          <div className="h-[380px] max-h-[55vh] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-200 dark:scrollbar-thumb-white/10 pr-1 -mr-1 pb-2">
+          <div>
             {mode === 'auto' && (
-              <div className="flex h-full animate-fade-in items-center justify-center pt-8 pb-4 text-center">
+              <div className="flex animate-fade-in items-center justify-center py-4 text-center">
                 <div>
-                  <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-blue-500 dark:bg-blue-500/10">
-                    <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-500 dark:bg-blue-500/10">
+                    <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                   </div>
@@ -244,7 +244,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, codexC
             )}
 
             {mode === 'ratio' && (
-              <div className="space-y-5 animate-fade-in">
+              <div className="space-y-4 animate-fade-in">
                 <section>
                   <div className="mb-2 text-xs font-medium text-gray-400 dark:text-gray-500">基准分辨率</div>
                   <div className="grid grid-cols-3 gap-2">
@@ -306,7 +306,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, codexC
                       return (
                         <button
                           key={item.value}
-                          className={`${buttonClass(ratio === item.value)} flex flex-col items-center justify-center gap-1.5 !py-2.5`}
+                          className={`${buttonClass(ratio === item.value)} flex flex-col items-center justify-center gap-1 !py-2`}
                           onClick={() => setRatio(item.value)}
                         >
                           <div className="flex h-5 w-5 items-center justify-center">
@@ -347,7 +347,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, codexC
             )}
 
             {mode === 'resolution' && (
-              <div className="space-y-5 animate-fade-in">
+              <div className="space-y-4 animate-fade-in">
                 <section>
                   <div className="mb-4 text-xs font-medium text-gray-400 dark:text-gray-500">输入具体像素值</div>
                   <div className="flex items-center gap-4">
@@ -390,10 +390,10 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, codexC
             )}
           </div>
 
-          <div className="rounded-2xl bg-gray-50 px-4 py-3 dark:bg-white/[0.03]">
+          <div className="rounded-xl bg-gray-50 px-3 py-2 dark:bg-white/[0.03]">
             <div className="text-xs text-gray-400 dark:text-gray-500">将使用</div>
             <div className="mt-1 flex items-center gap-2">
-              <span className="font-mono text-lg font-semibold text-gray-800 dark:text-gray-100">
+              <span className="font-mono text-base font-semibold text-gray-800 dark:text-gray-100">
                 {previewSize || '尺寸无效'}
               </span>
               {isClamped && (
@@ -418,7 +418,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, codexC
           </div>
         </div>
 
-        <div className="mt-5 flex gap-2">
+        <div className="mt-4 flex shrink-0 gap-2">
           <button
             onClick={onClose}
             className="flex-1 rounded-xl bg-gray-100 px-4 py-2.5 text-sm text-gray-600 transition hover:bg-gray-200 dark:bg-white/[0.06] dark:text-gray-300 dark:hover:bg-white/[0.1]"
